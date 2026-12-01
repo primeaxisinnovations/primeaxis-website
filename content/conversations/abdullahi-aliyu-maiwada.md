@@ -17,25 +17,6 @@ excerpt: >-
   As Nigeria pursues stronger revenue mobilisation, economic diversification and
   greater trade competitiveness, the effectiveness of Customs administration has
   become increasingly important.
-
-  The Service generated ₦7.277 trillion in 2025 and set a revenue target of
-  ₦11.074 trillion for 2026. While these figures reflect its growing fiscal
-  importance, an equally important measure of performance is how effectively
-  Customs balances revenue generation with efficient cargo clearance, reduced
-  transaction costs and a predictable trading environment for legitimate
-  businesses.
-
-  The Service is also advancing its modernisation agenda through digital
-  initiatives such as B’Odogwu and the National Single Window, alongside reforms
-  in intelligence gathering, risk management, enforcement and the implementation
-  of new fiscal policy measures.
-
-  Beyond its operational responsibilities, Customs’ ability to communicate its
-  policies, engage stakeholders and build public confidence remains critical.
-  Its evolving communications strategy, including the NOVARA television series
-  scheduled to premiere in January 2027, reflects an effort to explore new ways
-  of bringing the institution’s responsibilities and operational realities
-  closer to the public.
 date: '2026-12-01'
 transcriptRef: EC-2026-013
 qa:
@@ -238,10 +219,25 @@ qa:
       we are doing, Nigeria comes first.</p><p>Thank you.</p>
 status: published
 introduction: >-
-  In this Executive Conversation, Abdullahi Aliyu Maiwada discusses the Nigeria
-  Customs Service’s revenue ambitions, trade facilitation priorities, digital
-  transformation, fiscal policy implementation, intelligence led enforcement,
-  institutional capacity and its changing approach to strategic communication.
+  <p>The Service generated ₦7.277 trillion in 2025 and set a revenue target of
+  ₦11.074 trillion for 2026. While these figures reflect its growing fiscal
+  importance, an equally important measure of performance is how effectively
+  Customs balances revenue generation with efficient cargo clearance, reduced
+  transaction costs and a predictable trading environment for legitimate
+  businesses.</p><p>The Service is also advancing its modernisation agenda
+  through digital initiatives such as B’Odogwu and the National Single Window,
+  alongside reforms in intelligence gathering, risk management, enforcement and
+  the implementation of new fiscal policy measures.</p><p>Beyond its operational
+  responsibilities, Customs’ ability to communicate its policies, engage
+  stakeholders and build public confidence remains critical. Its evolving
+  communications strategy, including the NOVARA television series scheduled to
+  premiere in January 2027, reflects an effort to explore new ways of bringing
+  the institution’s responsibilities and operational realities closer to the
+  public.</p>In this Executive Conversation, Abdullahi Aliyu Maiwada discusses
+  the Nigeria Customs Service’s revenue ambitions, trade facilitation
+  priorities, digital transformation, fiscal policy implementation, intelligence
+  led enforcement, institutional capacity and its changing approach to strategic
+  communication.
 editorsNote: >-
   <h2>ABOUT EXECUTIVE CONVERSATION</h2><p>Executive Conversation is PrimeAxis’
   flagship interview series featuring policymakers, regulators, industry leaders
