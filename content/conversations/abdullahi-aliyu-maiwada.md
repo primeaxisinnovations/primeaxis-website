@@ -68,7 +68,7 @@ qa:
       different phases. The Nigeria Customs Service is a critical stakeholder,
       in fact, one of the most critical stakeholders, in the rollout of the
       National Single Window.</p><p><img
-      src="https://i.postimg.cc/FHk4BSF8/IMG-20261201-WA0006.jpg"
+      src="https://i.postimg.cc/DwyYmJMz/IMG-20261201-WA0006-2.jpg"
       alt=""><br></p><p>We are playing our role to ensure that the integration
       between B’Odogwu, other sister security agencies, relevant government
       agencies and the National Single Window platform works properly.</p><p>I
@@ -139,16 +139,16 @@ qa:
       Authorised Economic Operator programmes and customs nomenclature. We also
       have experts in classification and data modelling, as well as several
       certified WCO experts.</p><p><img
-      src="https://i.postimg.cc/854dgjk9/IMG-20261201-WA0004.jpg"
-      alt=""></p><p>When you look at the success we have recorded in securing
-      the chairmanship of the WCO for the first time, and the subsequent
-      re-election of the Comptroller General of Customs, you will realise that
-      we have outstanding officers.</p><p>We have a global outlook, not just a
-      local one. The officers going out there will learn and understand how
-      things are done in other administrations. They will acquire practical
-      experience and, on returning to Nigeria, have the opportunity to apply
-      what they have learnt.</p><p>That is what we are working towards. The
-      experience they acquire over the years in their respective areas of
+      src="https://i.postimg.cc/FzpVQGmZ/IMG-20261201-WA0004-2.jpg"
+      alt=""><br></p><p>When you look at the success we have recorded in
+      securing the chairmanship of the WCO for the first time, and the
+      subsequent re-election of the Comptroller General of Customs, you will
+      realise that we have outstanding officers.</p><p>We have a global outlook,
+      not just a local one. The officers going out there will learn and
+      understand how things are done in other administrations. They will acquire
+      practical experience and, on returning to Nigeria, have the opportunity to
+      apply what they have learnt.</p><p>That is what we are working towards.
+      The experience they acquire over the years in their respective areas of
       specialisation will translate into organisational efficiency and
       effectiveness within the pool of resources available to the Nigeria
       Customs Service.</p>
