@@ -3,7 +3,7 @@ executiveName: ABDULLAHI ALIYU MAIWADA
 title: >-
   NIGERIA CUSTOMS: REVENUE GENERATION, TRADE FACILITATION AND THE FUTURE OF
   CUSTOMS ADMINISTRATION
-position: 'Deputy Comptroller, National Public Relations Officer'
+position: Deputy Comptroller
 organisation: Nigeria Customs Service
 photo: >-
   https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1796105220927-779d547c-1000013174.jpg
@@ -236,6 +236,11 @@ introduction: >-
   ambitions, trade facilitation priorities, digital transformation, fiscal
   policy implementation, intelligence led enforcement, institutional capacity
   and its changing approach to strategic communication.
+pullQuote: >-
+  Revenue collection, trade facilitation and the suppression of smuggling are
+  interwoven. If you neglect one, it affects the others because they function as
+  a system.
+closingQuote: 'We have a global outlook, not just a local one'
 editorsNote: >-
   <h2>ABOUT EXECUTIVE CONVERSATION</h2><p>Executive Conversation is PrimeAxis’
   flagship interview series featuring policymakers, regulators, industry leaders
