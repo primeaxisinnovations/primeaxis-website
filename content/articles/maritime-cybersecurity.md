@@ -4,13 +4,21 @@ excerpt: >-
   For years, the maritime security conversation has intensified after a vessel
   is threatened, an accident occurs, operations are disrupted or the financial
   and human costs become impossible to ignore.
+section: intelligence
 category: Maritime Security
 author: Nneoma Blessing Obi-Asualo
 date: '2026-08-13'
 readingTime: 12 min read
 featuredImage: >-
   https://n0jyvquhgs2welj7.public.blob.vercel-storage.com/uploads/1786602232744-fbef0d18-whatsapp-image-2026-08-12-at-15-50-32.webp
-tags: []
+tags:
+  - maritime cybersecurity
+  - cyber resilience
+  - African ports
+  - maritime intelligence
+  - port security
+  - shipping digitalisation
+  - trade resilience
 referenceCode: MS-2026-002
 status: published
 ---
