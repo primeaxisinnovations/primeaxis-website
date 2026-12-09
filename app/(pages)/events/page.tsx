@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getPublicEvents } from '@/lib/public-content'
 import EventsBrowser from '@/components/events/EventsBrowser'
 import BreakingBar from '@/components/sections/BreakingBar'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata = sectionMetadata({
+  path: '/events',
   title: 'Events | PrimeAxis',
   description:
     "Conferences, summits, and press briefings shaping Africa's maritime agenda — captured by the PrimeAxis intelligence desk.",
-}
+})
 
 export default async function EventsPage() {
   const events = await getPublicEvents()

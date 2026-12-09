@@ -5,17 +5,16 @@ import Link from 'next/link'
 import { getPublicArticles, getPublicArticleBySlug } from '@/lib/public-content'
 import { getAllViewCounts } from '@/lib/view-counts'
 import { formatDate } from '@/lib/utils'
-import { paragraphExcerpt, ogDescription } from '@/lib/share-excerpt'
+import { paragraphExcerpt } from '@/lib/share-excerpt'
 import { articleSectionLabel, articleSectionPath } from '@/lib/article-sections'
+import { absoluteImageUrl, breadcrumbList, canonicalUrl, isoDate, seoDescription, serializeJsonLd } from '@/lib/public-seo'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import Tag from '@/components/ui/Tag'
-import ArticleCard from '@/components/ui/ArticleCard'
 import ViewCounter from '@/components/ui/ViewCounter'
 import DispatchHeader from '@/components/ui/DispatchHeader'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 import ProtectedContent from '@/components/ui/ProtectedContent'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://primeaxisinnovations.com.ng'
+import RelatedArticles from '@/components/sections/RelatedArticles'
 
 type PageProps = { params: Promise<{ slug: string }> }
 
@@ -30,24 +29,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const article = await getPublicArticleBySlug(slug)
   if (!article) return {}
-  // Strongest OG excerpt: first paragraph of the (HTML) body, cleaned and
-  // truncated to the ~200-char window these platforms actually display.
-  // Falls back to the hand-written excerpt if the body yields no text.
-  const description = ogDescription(article.body) || article.excerpt
+  const description = seoDescription(
+    article.excerpt,
+    "PrimeAxis reporting and analysis on Africa's maritime and blue economy."
+  )
+  const url = canonicalUrl(`/intelligence-hub/${article.slug}`)
+  const image = absoluteImageUrl(article.featuredImage)
+  const author = article.author?.trim() || 'PrimeAxis Editorial'
   return {
     title: `${article.title} | ${articleSectionLabel(article.section)} | PrimeAxis`,
     description,
+    alternates: { canonical: url },
+    authors: [{ name: author }],
     openGraph: {
       title: article.title,
       description,
-      images: [{ url: article.featuredImage }],
+      url,
+      siteName: 'PrimeAxis',
       type: 'article',
+      publishedTime: isoDate(article.date),
+      authors: [author],
+      images: image ? [{ url: image, alt: `${article.title} — PrimeAxis` }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description,
-      images: [article.featuredImage],
+      images: image ? [image] : undefined,
     },
   }
 }
@@ -59,23 +67,32 @@ export default async function ArticlePage({ params }: PageProps) {
 
   const allArticles = await getPublicArticles()
 
-  // One Blob read for the whole map: seeds this article's interactive counter
-  // AND every related card's read-only badge without a per-card fetch.
   const viewCounts = await getAllViewCounts('article')
   const viewCount = viewCounts[article.slug] ?? 0
 
-  const sameSectionArticles = allArticles.filter(
-    (a) => a.slug !== article.slug && a.section === article.section
-  )
-  const sameCategory = sameSectionArticles.filter((a) => a.category === article.category)
-  const otherRecent = sameSectionArticles
-    .filter((a) => a.category !== article.category)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-  const related = [...sameCategory, ...otherRecent].slice(0, 3)
-
   const sectionLabel = articleSectionLabel(article.section)
   const sectionPath = articleSectionPath(article.section)
-  const pageUrl = `${SITE_URL}/intelligence-hub/${article.slug}`
+  const pageUrl = canonicalUrl(`/intelligence-hub/${article.slug}`)
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: isoDate(article.date),
+    author: { '@type': 'Person', name: article.author?.trim() || 'PrimeAxis Editorial' },
+    image: absoluteImageUrl(article.featuredImage),
+    publisher: {
+      '@type': 'Organization',
+      name: 'PrimeAxis',
+      url: 'https://www.primeaxisinnovations.com.ng',
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  }
+  const articleBreadcrumbs = breadcrumbList([
+    { name: 'Home', url: canonicalUrl('/') },
+    { name: sectionLabel, url: canonicalUrl(sectionPath) },
+    { name: article.title, url: pageUrl },
+  ])
   const encodedUrl = encodeURIComponent(pageUrl)
   const encodedTitle = encodeURIComponent(article.title)
 
@@ -89,6 +106,15 @@ export default async function ArticlePage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-cream">
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleBreadcrumbs) }}
+      />
 
       {/* ── Breadcrumb ─────────────────────────────────────────── */}
       <div className="bg-white border-b border-border">
@@ -297,35 +323,16 @@ export default async function ArticlePage({ params }: PageProps) {
           </div>
         </AnimatedSection>
 
-        {/* ── Related Articles ───────────────────────────────── */}
-        {related.length > 0 && (
-          <div className="mt-[80px] pt-[60px] border-t border-border max-sm:mt-14 max-sm:pt-10">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <span className="block w-6 h-0.5 bg-gold mb-3" />
-                <h2 className="font-display text-[clamp(20px,2vw,28px)] font-semibold text-deep">
-                  More in {sectionLabel}
-                </h2>
-              </div>
-              <Link
-                href={sectionPath}
-                className="font-mono text-[10px] tracking-[0.15em] uppercase text-gold hover:text-gold-light transition-colors duration-150 hidden sm:block"
-              >
-                All Articles →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {related.map((a) => (
-                <ArticleCard
-                  key={a.slug}
-                  article={a}
-                  variant="horizontal"
-                  viewCount={viewCounts[a.slug] ?? 0}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        <RelatedArticles
+          articles={allArticles}
+          currentSlug={article.slug}
+          title={article.title}
+          excerpt={article.excerpt}
+          tags={article.tags}
+          category={article.category}
+          section={article.section}
+          heading={`More in ${sectionLabel}`}
+        />
 
       </div>
 

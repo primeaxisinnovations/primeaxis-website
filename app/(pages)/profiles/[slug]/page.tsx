@@ -7,6 +7,7 @@ import ViewCounter from '@/components/ui/ViewCounter'
 import ProfileShareButtons from '@/components/ui/ProfileShareButtons'
 import { getPublicProfiles, getPublicProfileBySlug, getProfilePlainText } from '@/lib/public-content'
 import { getAllViewCounts, getViewCount } from '@/lib/view-counts'
+import { absoluteImageUrl, breadcrumbList, canonicalUrl, seoDescription, serializeJsonLd } from '@/lib/public-seo'
 
 export const dynamicParams = false
 
@@ -15,7 +16,6 @@ export async function generateStaticParams() {
   return profiles.map((profile) => ({ slug: profile.slug }))
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://primeaxisinnovations.com.ng'
 const DEFAULT_PROFILE_DESCRIPTION =
   "Explore PrimeAxis profiles featuring the people shaping Africa's maritime intelligence and blue economy."
 
@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
-  const description = getProfilePlainText(profile.bio).slice(0, 160) || DEFAULT_PROFILE_DESCRIPTION
+  const description = seoDescription(getProfilePlainText(profile.bio), DEFAULT_PROFILE_DESCRIPTION)
   const title = `Prime Axis Profile : ${profile.name}`
-  const url = `${SITE_URL}/profiles/${profile.slug}`
-  const image = profile.banner || profile.photo
+  const url = canonicalUrl(`/profiles/${profile.slug}`)
+  const image = absoluteImageUrl(profile.banner || profile.photo)
 
   return {
     title,
@@ -69,7 +69,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
   if (!profile) notFound()
 
   const profileDescription = getProfilePlainText(profile.bio) || DEFAULT_PROFILE_DESCRIPTION
-  const profileUrl = `${SITE_URL}/profiles/${profile.slug}`
+  const profileUrl = canonicalUrl(`/profiles/${profile.slug}`)
   const [viewCount, recentProfiles, viewCounts] = await Promise.all([
     getViewCount('profile', profile.slug),
     getPublicProfiles(),
@@ -84,19 +84,26 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
     jobTitle: profile.role || undefined,
     description: profileDescription,
     url: profileUrl,
-    image: [profile.photo, profile.banner].filter(Boolean),
+    image: [profile.photo, profile.banner]
+      .map((image) => absoluteImageUrl(image))
+      .filter((image): image is string => Boolean(image)),
     sameAs,
     worksFor: {
       '@type': 'Organization',
       name: 'PrimeAxis Innovations Limited',
-      url: SITE_URL,
+      url: canonicalUrl('/'),
     },
   }
+  const profileBreadcrumbs = breadcrumbList([
+    { name: 'Home', url: canonicalUrl('/') },
+    { name: 'About', url: canonicalUrl('/about') },
+    { name: profile.name, url: profileUrl },
+  ])
 
-  return <div className="min-h-screen bg-cream"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }} /><BreakingBar /><main className="mx-auto max-w-[1120px] px-6 py-12 md:py-20">
+  return <div className="min-h-screen bg-cream"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileSchema) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileBreadcrumbs) }} /><BreakingBar /><main className="mx-auto max-w-[1120px] px-6 py-12 md:py-20">
     <Link href="/about" className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold hover:text-deep">Back to About</Link>
     <section className="mt-8 overflow-hidden border border-deep/10 bg-white shadow-[0_20px_60px_rgba(13,24,36,0.08)]">
-      <div className="relative h-48 bg-deep md:h-64">{profile.banner && <Image src={profile.banner} alt="" fill className="object-cover opacity-80" priority />}<div className="absolute inset-0 bg-gradient-to-t from-deep/80 to-transparent" /></div>
+      <div className="relative h-48 bg-deep md:h-64">{profile.banner && <Image src={profile.banner} alt={`${profile.name} — profile banner`} fill className="object-cover opacity-80" priority />}<div className="absolute inset-0 bg-gradient-to-t from-deep/80 to-transparent" /></div>
       <div className="grid gap-8 px-6 pb-10 md:grid-cols-[220px_1fr] md:gap-12 md:px-12">
         <div className="relative -mt-20 aspect-square overflow-hidden border-8 border-white bg-deep/10 md:-mt-24">{profile.photo && <Image src={profile.photo} alt={profile.name} fill className="object-cover" priority />}</div>
         <article className="pt-2 md:pt-8"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">PrimeAxis Profile</p><h1 className="mt-3 font-display text-[clamp(34px,5vw,58px)] leading-tight font-semibold text-deep">{profile.name}</h1><p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-teal">{profile.role}</p>
@@ -120,7 +127,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
             <article key={item.slug} className="overflow-hidden border border-deep/10 bg-white">
               <Link href={`/profiles/${item.slug}`} className="block">
                 <div className="relative aspect-[16/9] bg-deep/10">
-                  {item.banner ? <Image src={item.banner} alt="" fill className="object-cover" /> : item.photo ? <Image src={item.photo} alt="" fill className="object-cover" /> : null}
+                  {item.banner ? <Image src={item.banner} alt={`${item.name} — profile banner`} fill className="object-cover" /> : item.photo ? <Image src={item.photo} alt={item.name} fill className="object-cover" /> : null}
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-xl font-semibold text-deep">{item.name}</h3>

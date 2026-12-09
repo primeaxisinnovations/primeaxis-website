@@ -6,12 +6,14 @@ import IntelligenceHubGrid from '@/components/sections/IntelligenceHubGrid'
 import BreakingBar from '@/components/sections/BreakingBar'
 import { getPublicArticles } from '@/lib/public-content'
 import { getAllViewCounts } from '@/lib/view-counts'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sectionMetadata({
+  path: '/intelligence-hub',
   title: 'Intelligence | PrimeAxis Maritime Intelligence',
   description:
     "Strategic maritime analysis, industry intelligence, and policy perspectives shaping Africa's maritime future.",
-}
+})
 
 export default async function IntelligenceHubPage() {
   const articles = (await getPublicArticles()).filter((article) => article.section === 'intelligence')

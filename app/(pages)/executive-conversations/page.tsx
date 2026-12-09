@@ -5,12 +5,14 @@ import { getAllViewCounts } from '@/lib/view-counts'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import ConversationListLive from '@/components/sections/ConversationListLive'
 import BreakingBar from '@/components/sections/BreakingBar'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sectionMetadata({
+  path: '/executive-conversations',
   title: 'Executive Conversations | PrimeAxis',
   description:
     "In-depth dialogue with the executives, regulators, and institution builders defining Africa's maritime future — in their own words.",
-}
+})
 
 // ISR: served from the CDN cache, regenerated in the background at most
 // once an hour (3600s) — a Publish/Unpublish/Save shows up within ~an hour.

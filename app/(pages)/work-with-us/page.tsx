@@ -1,16 +1,17 @@
-import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 import WhyPartnerSection from '@/components/work-with-us/WhyPartnerSection'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata = sectionMetadata({
+  path: '/work-with-us',
   title: 'Work With Us | PrimeAxis',
   description:
     "PrimeAxis welcomes collaboration, partnership, and contribution from across Africa's maritime ecosystem — whether you're exploring joint initiatives, seeking sponsorship, contributing editorial perspectives, or requesting strategic communications support.",
-}
+})
 
 // ── Pathway cards ───────────────────────────────────────────────────────────
 const PATHWAYS: Array<{

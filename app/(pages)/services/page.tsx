@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import HowWeWorkSection from '@/components/services/HowWeWorkSection'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata = sectionMetadata({
+  path: '/services',
   title: 'Services | PrimeAxis Maritime Intelligence',
   description:
     'PrimeAxis delivers strategic communications, thought leadership development, maritime research and intelligence, stakeholder engagement, event communications, and content and media advisory services for Africa\'s maritime and blue economy sector.',
-}
+})
 
 // ── Service icons — matching the homepage icon set ──────────────────────────
 const ICONS: Record<string, ReactElement> = {

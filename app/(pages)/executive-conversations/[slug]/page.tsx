@@ -6,14 +6,15 @@ import { getPublicConversations, getPublicConversationBySlug } from '@/lib/publi
 import { getAllViewCounts } from '@/lib/view-counts'
 import { formatDate } from '@/lib/utils'
 import { paragraphExcerpt, ogDescription } from '@/lib/share-excerpt'
+import { getPublicArticles } from '@/lib/public-content'
+import { absoluteImageUrl, breadcrumbList, canonicalUrl, isoDate, seoDescription, serializeJsonLd } from '@/lib/public-seo'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import ConversationCard from '@/components/ui/ConversationCard'
 import ViewCounter from '@/components/ui/ViewCounter'
 import DispatchHeader from '@/components/ui/DispatchHeader'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 import ProtectedContent from '@/components/ui/ProtectedContent'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://primeaxisinnovations.com.ng'
+import RelatedArticles from '@/components/sections/RelatedArticles'
 
 type PageProps = { params: Promise<{ slug: string }> }
 
@@ -31,24 +32,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Conversations have no article body. Prefer the first paragraph of the
   // (optional, HTML) introduction; otherwise keep the hand-written standfirst
   // excerpt, which is already a purpose-built OG-length summary.
-  const description =
+  const description = seoDescription(
     (conversation.introduction && ogDescription(conversation.introduction)) ||
-    conversation.excerpt
+      conversation.excerpt,
+    "Executive perspectives on Africa's maritime and blue economy."
+  )
   const ogTitle = `${conversation.executiveName} — ${conversation.title}`
+  const url = canonicalUrl(`/executive-conversations/${conversation.slug}`)
+  const image = absoluteImageUrl(conversation.photo)
   return {
     title: `${conversation.executiveName} | Executive Conversations | PrimeAxis`,
     description,
+    alternates: { canonical: url },
     openGraph: {
       title: ogTitle,
       description,
-      images: [{ url: conversation.photo }],
+      url,
+      siteName: 'PrimeAxis',
       type: 'article',
+      publishedTime: isoDate(conversation.date),
+      authors: ['PrimeAxis Editorial'],
+      images: image ? [{ url: image, alt: `${conversation.executiveName} — PrimeAxis` }] : undefined,
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: ogTitle,
       description,
-      images: [conversation.photo],
+      images: image ? [image] : undefined,
     },
   }
 }
@@ -75,14 +85,17 @@ export default async function ConversationPage({ params }: PageProps) {
   const conversation = await getPublicConversationBySlug(slug)
   if (!conversation) notFound()
 
-  const others = (await getPublicConversations()).filter((c) => c.slug !== conversation.slug)
+  const [articles, others] = await Promise.all([
+    getPublicArticles(),
+    getPublicConversations().then((items) => items.filter((c) => c.slug !== conversation.slug)),
+  ])
 
   // One Blob read for the whole map: seeds this conversation's interactive
   // counter AND every "More Conversations" card's read-only badge.
   const viewCounts = await getAllViewCounts('conversation')
   const viewCount = viewCounts[conversation.slug] ?? 0
 
-  const pageUrl = `${SITE_URL}/executive-conversations/${conversation.slug}`
+  const pageUrl = canonicalUrl(`/executive-conversations/${conversation.slug}`)
   const encodedUrl = encodeURIComponent(pageUrl)
   const encodedTitle = encodeURIComponent(
     `${conversation.executiveName} — ${conversation.title} | PrimeAxis`
@@ -100,9 +113,38 @@ export default async function ConversationPage({ params }: PageProps) {
     ? `${conversation.executiveName} — ${conversation.title}\n\n${whatsappExcerpt}…\n\nRead more: ${pageUrl}`
     : `${conversation.executiveName} — ${conversation.title}\n\n${pageUrl}`
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`
+  const conversationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: conversation.title,
+    description: conversation.excerpt,
+    datePublished: isoDate(conversation.date),
+    author: { '@type': 'Organization', name: 'PrimeAxis Editorial' },
+    image: absoluteImageUrl(conversation.photo),
+    publisher: {
+      '@type': 'Organization',
+      name: 'PrimeAxis',
+      url: 'https://www.primeaxisinnovations.com.ng',
+    },
+    about: { '@type': 'Person', name: conversation.executiveName },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  }
+  const conversationBreadcrumbs = breadcrumbList([
+    { name: 'Home', url: canonicalUrl('/') },
+    { name: 'Executive Conversations', url: canonicalUrl('/executive-conversations') },
+    { name: conversation.executiveName, url: pageUrl },
+  ])
 
   return (
     <div className="min-h-screen bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(conversationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(conversationBreadcrumbs) }}
+      />
 
       {/* ── Breadcrumb ──────────────────────────────────────────────── */}
       <div className="bg-white border-b border-border">
@@ -507,6 +549,13 @@ export default async function ConversationPage({ params }: PageProps) {
             </div>
           </div>
         )}
+
+        <RelatedArticles
+          articles={articles}
+          title={`${conversation.executiveName} ${conversation.title}`}
+          excerpt={conversation.excerpt}
+          heading="Related Intelligence"
+        />
 
       </div>
 

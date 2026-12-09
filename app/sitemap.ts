@@ -2,57 +2,53 @@ import type { MetadataRoute } from 'next'
 import {
   getPublicArticles,
   getPublicConversations,
-  getPublicEvents,
   getPublicJobs,
   getPublicProfiles,
 } from '@/lib/public-content'
 import { CATEGORIES, categoryToSlug } from '@/lib/categories'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.primeaxisinnovations.com.ng'
+import { canonicalUrl, isoDate } from '@/lib/public-seo'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, conversations, events, profiles, jobs] = await Promise.all([
+  const [articles, conversations, profiles, jobs] = await Promise.all([
     getPublicArticles(),
     getPublicConversations(),
-    getPublicEvents(),
     getPublicProfiles(),
     getPublicJobs(),
   ])
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${SITE_URL}/intelligence-hub`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE_URL}/industry-news-reports`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE_URL}/beyond-the-headlines`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/executive-conversations`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE_URL}/events`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${SITE_URL}/profiles`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/services`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/work-with-us`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: canonicalUrl('/'), changeFrequency: 'daily', priority: 1.0 },
+    { url: canonicalUrl('/intelligence-hub'), changeFrequency: 'daily', priority: 0.8 },
+    { url: canonicalUrl('/industry-news-reports'), changeFrequency: 'daily', priority: 0.8 },
+    { url: canonicalUrl('/beyond-the-headlines'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: canonicalUrl('/executive-conversations'), changeFrequency: 'daily', priority: 0.8 },
+    { url: canonicalUrl('/events'), changeFrequency: 'weekly', priority: 0.6 },
+    { url: canonicalUrl('/profiles'), changeFrequency: 'weekly', priority: 0.7 },
+    { url: canonicalUrl('/about'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: canonicalUrl('/services'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: canonicalUrl('/work-with-us'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: canonicalUrl('/contact'), changeFrequency: 'yearly', priority: 0.4 },
   ]
 
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${SITE_URL}/intelligence-hub/${article.slug}`,
-    lastModified: article.date,
+    url: canonicalUrl(`/intelligence-hub/${article.slug}`),
+    lastModified: isoDate(article.date),
     changeFrequency: 'monthly',
     priority: 0.6,
   }))
 
   const conversationPages: MetadataRoute.Sitemap = conversations.map((conversation) => ({
-    url: `${SITE_URL}/executive-conversations/${conversation.slug}`,
-    lastModified: conversation.date,
+    url: canonicalUrl(`/executive-conversations/${conversation.slug}`),
+    lastModified: isoDate(conversation.date),
     changeFrequency: 'monthly',
     priority: 0.6,
   }))
 
   const contentPages: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/jobs`, changeFrequency: 'weekly', priority: 0.6 },
-    ...events.map((event) => ({ url: `${SITE_URL}/events/${event.slug}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
-    ...profiles.map((profile) => ({ url: `${SITE_URL}/profiles/${profile.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
-    ...jobs.map((job) => ({ url: `${SITE_URL}/jobs/${job.slug}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
-    ...CATEGORIES.map((category) => ({ url: `${SITE_URL}/categories/${categoryToSlug(category)}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
+    { url: canonicalUrl('/jobs'), changeFrequency: 'weekly', priority: 0.6 },
+    ...profiles.map((profile) => ({ url: canonicalUrl(`/profiles/${profile.slug}`), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...jobs.map((job) => ({ url: canonicalUrl(`/jobs/${job.slug}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
+    ...CATEGORIES.map((category) => ({ url: canonicalUrl(`/categories/${categoryToSlug(category)}`), changeFrequency: 'weekly' as const, priority: 0.5 })),
   ]
 
   return [...staticPages, ...articlePages, ...conversationPages, ...contentPages]

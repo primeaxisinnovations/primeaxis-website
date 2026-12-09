@@ -6,12 +6,14 @@ import IntelligenceHubGrid from '@/components/sections/IntelligenceHubGrid'
 import BreakingBar from '@/components/sections/BreakingBar'
 import { getPublicArticles } from '@/lib/public-content'
 import { getAllViewCounts } from '@/lib/view-counts'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sectionMetadata({
+  path: '/industry-news-reports',
   title: 'Industry News & Reports | PrimeAxis',
   description:
     "Maritime and blue economy developments, official announcements, regulatory updates, industry reports and sector data from across Africa.",
-}
+})
 
 export default async function IndustryNewsReportsPage() {
   const articles = (await getPublicArticles()).filter(

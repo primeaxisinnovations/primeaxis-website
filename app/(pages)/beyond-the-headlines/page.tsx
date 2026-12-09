@@ -6,12 +6,14 @@ import IntelligenceHubGrid from '@/components/sections/IntelligenceHubGrid'
 import BreakingBar from '@/components/sections/BreakingBar'
 import { getPublicArticles } from '@/lib/public-content'
 import { getAllViewCounts } from '@/lib/view-counts'
+import { sectionMetadata } from '@/lib/public-seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sectionMetadata({
+  path: '/beyond-the-headlines',
   title: 'Beyond the Headlines – The Friday Edition | PrimeAxis',
   description:
     "PrimeAxis's Friday editorial edition: context, strategic analysis and the stories shaping Africa's maritime future.",
-}
+})
 
 export default async function BeyondTheHeadlinesPage() {
   const articles = (await getPublicArticles()).filter(

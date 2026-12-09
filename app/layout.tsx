@@ -5,6 +5,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import AdminShortcut from '@/components/layout/AdminShortcut'
+import { CANONICAL_SITE_URL } from '@/lib/public-seo'
 
 // ── Google Analytics (GA4) ────────────────────────────────────────────
 // NEXT_PUBLIC_GA_MEASUREMENT_ID must be set to a real GA4 Measurement ID
@@ -48,9 +49,8 @@ const dmMono = DM_Mono({
   weight: ['400', '500'],
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.primeaxisinnovations.com.ng'
-
 export const metadata: Metadata = {
+  metadataBase: new URL(CANONICAL_SITE_URL),
   title: 'PrimeAxis | Maritime Intelligence & Strategic Communications Platform',
   description:
     "PrimeAxis provides maritime intelligence, executive insights, strategic analysis and thought leadership shaping Africa's maritime future.",
@@ -58,7 +58,15 @@ export const metadata: Metadata = {
     title: 'PrimeAxis | Maritime Intelligence & Strategic Communications Platform',
     description:
       "PrimeAxis provides maritime intelligence, executive insights, strategic analysis and thought leadership shaping Africa's maritime future.",
+    siteName: 'PrimeAxis',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'PrimeAxis | Maritime Intelligence & Strategic Communications Platform',
+    description:
+      "PrimeAxis provides maritime intelligence, executive insights, strategic analysis and thought leadership shaping Africa's maritime future.",
+    images: ['/logo.png'],
   },
   verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
   icons: {
