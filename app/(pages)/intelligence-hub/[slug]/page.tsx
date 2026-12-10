@@ -170,7 +170,7 @@ export default async function ArticlePage({ params }: PageProps) {
             fill
             priority
             quality={80}
-            className="object-contain"
+            className="object-cover"
             sizes="(max-width: 768px) 100vw, 1240px"
           />
           {/* Source attribution watermark — text-shadow (not a background box)

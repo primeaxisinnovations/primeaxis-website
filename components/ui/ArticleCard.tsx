@@ -39,7 +39,7 @@ export default function ArticleCard({ article, variant = 'standard', className, 
             alt={article.title}
             fill
             quality={80}
-            className="object-contain"
+            className="object-cover"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
@@ -95,7 +95,7 @@ export default function ArticleCard({ article, variant = 'standard', className, 
             alt={article.title}
             fill
             quality={80}
-            className="object-contain"
+            className="object-cover"
             sizes="40vw"
           />
         </div>
@@ -137,7 +137,7 @@ export default function ArticleCard({ article, variant = 'standard', className, 
           alt={article.title}
           fill
           quality={80}
-          className="object-contain"
+          className="object-cover"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
       </div>
