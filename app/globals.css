@@ -1401,18 +1401,18 @@
 }
 .article-content p,
 .article-content li {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 300;
   line-height: 1.85;
   color: #000000;
 }
 .article-content p {
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 300;
 }
 .article-content p:first-of-type {
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 300;
 }
 /* CHANGE 2 — keep inline article images inside their container */
 .article-content img {
