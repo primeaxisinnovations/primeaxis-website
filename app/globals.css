@@ -1407,11 +1407,12 @@
   color: #000000;
 }
 .article-content p {
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 500;
 }
 .article-content p:first-of-type {
-  font-size: 18px;
-  font-weight: 300;
+  font-size: 17px;
+  font-weight: 500;
 }
 /* CHANGE 2 — keep inline article images inside their container */
 .article-content img {
@@ -1432,8 +1433,16 @@
   margin-top: 40px;
   margin-bottom: 16px;
 }
+.article-content h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
 @media (max-width: 640px) {
   .article-content {
     padding: 40px 20px;
+  }
+  .article-content h2 {
+    font-size: 20px;
   }
 }
