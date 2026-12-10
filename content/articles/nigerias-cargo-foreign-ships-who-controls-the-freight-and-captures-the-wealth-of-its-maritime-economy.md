@@ -15,7 +15,7 @@ author: NNEOMA OBI-ASUALO
 date: '2026-12-10'
 readingTime: 14 min read
 featuredImage: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1796883653495-e982c928-1000013999.jpg
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1796888734443-b68b154c-1000014004.jpg
 tags:
   - Nigerian Indigenous Shipping
   - Cabotage Vessel Financing Fund
