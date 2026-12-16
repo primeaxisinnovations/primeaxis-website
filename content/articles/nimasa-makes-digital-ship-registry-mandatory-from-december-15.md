@@ -11,7 +11,7 @@ author: NNEOMA OBI-ASUALO
 date: '2026-12-15'
 readingTime: 4 min read
 featuredImage: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1797314674765-0c36851a-1000013320.jpg
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1797400497460-79f22060-1000014538.jpg
 tags: []
 referenceCode: MP-2026-021
 status: published
