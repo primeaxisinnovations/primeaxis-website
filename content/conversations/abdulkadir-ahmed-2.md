@@ -4,7 +4,7 @@ title: 'PEOPLE, PERFORMANCE AND THE FUTURE OF NIGERIA’S MARITIME INDUSTRY'
 position: Managing Director/Chief Executive Officer
 organisation: NLNG Shipping and Marine Services Limited (NSML)
 photo: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1797574829941-328a04b4-1000014749.jpg
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1797575274040-db04be3d-1000014758.jpg
 initials: AA
 excerpt: >-
   The development of a competitive maritime industry requires more than vessels,
@@ -33,17 +33,18 @@ qa:
       bring people along, ensure they understand and buy into the vision, and
       help them see themselves as part of it. When people identify with the
       direction of an organisation, they are more likely to take ownership and
-      accept responsibility for its success.</p><p>If I were to identify a
-      legacy, it would be that we put people first, led with people and ensured
-      they were part of the organisation’s direction and
-      decision-making.</p><p>NSML is a ship management and marine services
-      provider. Our services enable NLNG to produce, load and deliver LNG and
-      LPG cargoes competitively to markets around the world. To do this
-      successfully, we have to focus on our strategic priorities: safety, the
-      reliability of our assets, delivering on our promises and creating value
-      for our customers, shareholders and employees.</p><p>Ultimately, history
-      will determine how our contribution is judged. I believe we have done our
-      bit.</p>
+      accept responsibility for its success.</p><p><img
+      src="https://i.postimg.cc/tJG89bJp/IMG-20261218-WA0004.jpg"
+      alt=""></p><p>If I were to identify a legacy, it would be that we put
+      people first, led with people and ensured they were part of the
+      organisation’s direction and decision-making.</p><p>NSML is a ship
+      management and marine services provider. Our services enable NLNG to
+      produce, load and deliver LNG and LPG cargoes competitively to markets
+      around the world. To do this successfully, we have to focus on our
+      strategic priorities: safety, the reliability of our assets, delivering on
+      our promises and creating value for our customers, shareholders and
+      employees.</p><p>Ultimately, history will determine how our contribution
+      is judged. I believe we have done our bit.</p>
   - question: >-
       NSML was established to support NLNG’s shipping operations but has
       developed capabilities in ship management and marine services. How can the
@@ -51,27 +52,28 @@ qa:
       across Africa and internationally, while contributing to the growth of the
       wider maritime industry?
     answer: >-
-      NSML was created as an in-house entity within the NLNG Group. Over time,
-      we have built the competence, capacity, relationships and partnerships
-      required to deliver world-class ship management services.<p>We were
-      deliberate about not venturing beyond our immediate responsibilities until
-      we had developed the capability to deliver services at the highest level.
-      Having built that foundation, the next phase is about expanding our reach
-      and making our services available to other customers.</p><p>NLNG remains
-      our anchor customer, but we also have opportunities to serve third-party
-      vessel owners. We want to expand the number of vessels under our
-      management, particularly in the technical management of LNG and LPG
-      carriers.</p><p>Beyond vessel management, there is also an opportunity to
-      grow our marine services business, including the technical management of
-      marine terminals.</p><p>Another important area is the development and
-      supply of maritime talent. Africa is blessed with people who, with the
-      right training and exposure, can meet the requirements of the global
-      shipping industry. There is a demand for competent seafarers and marine
-      professionals, and NSML can play a role in developing and making that
-      capacity available.</p><p>Our growth ambition therefore goes beyond
-      managing ships for NLNG. It includes expanding our asset management
-      capabilities, growing our marine services business and developing people
-      who can compete and work in the global maritime industry.</p>
+      <p>NSML was created as an in-house entity within the NLNG Group. Over
+      time, we have built the competence, capacity, relationships and
+      partnerships required to deliver world-class ship management
+      services.</p><p>We were deliberate about not venturing beyond our
+      immediate responsibilities until we had developed the capability to
+      deliver services at the highest level. Having built that foundation, the
+      next phase is about expanding our reach and making our services available
+      to other customers.</p><p>NLNG remains our anchor customer, but we also
+      have opportunities to serve third-party vessel owners. We want to expand
+      the number of vessels under our management, particularly in the technical
+      management of LNG and LPG carriers.</p><p>Beyond vessel management, there
+      is also an opportunity to grow our marine services business, including the
+      technical management of marine terminals.</p><p>Another important area is
+      the development and supply of maritime talent. Africa is blessed with
+      people who, with the right training and exposure, can meet the
+      requirements of the global shipping industry. There is a demand for
+      competent seafarers and marine professionals, and NSML can play a role in
+      developing and making that capacity available.</p><p>Our growth ambition
+      therefore goes beyond managing ships for NLNG. It includes expanding our
+      asset management capabilities, growing our marine services business and
+      developing people who can compete and work in the global maritime
+      industry.</p>
   - question: >-
       Nigeria has pursued several initiatives to encourage indigenous shipping,
       including local content policies and maritime financing mechanisms. Yet
@@ -127,8 +129,10 @@ qa:
       competitive.</p><p>We face challenges in Nigeria’s operating environment,
       and NSML is not exempt from them. There are bottlenecks arising from the
       local business environment and the way some regulatory processes are
-      implemented.</p><p>We must first create an environment where businesses
-      can thrive locally before expecting them to compete effectively
+      implemented.</p><p><img
+      src="https://i.postimg.cc/KvJpHBPM/IMG-20261218-WA0005.jpg"
+      alt=""></p><p>We must first create an environment where businesses can
+      thrive locally before expecting them to compete effectively
       internationally. That means identifying the obstacles and taking
       deliberate steps to remove them.</p><p>There also needs to be a change in
       mindset among regulators. Regulation is not only about enforcing rules or
@@ -207,7 +211,7 @@ qa:
       seriously we take safety, reliability and efficiency. These are not
       optional. They are essential to building a sustainable and competitive
       maritime industry.</p>
-status: draft
+status: published
 introduction: >-
   <p>For Nigeria, building indigenous shipping capacity also requires addressing
   the challenges of financing, technical expertise and access to cargo, while
