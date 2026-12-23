@@ -13,15 +13,8 @@ author: Nneoma Obi-Asualo
 date: '2026-12-23'
 readingTime: 13 min read
 featuredImage: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798006039064-bb8116ff-1000015194.png
-tags:
-  - Nigerian Maritime Economy
-  - Indigenous Shipping
-  - Cabotage Vessel Financing Fund
-  - National Single Window
-  - NPERA
-  - Port Reforms
-  - Maritime Development
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798006921176-6cb1eb0e-1000015194.png
+tags: []
 referenceCode: II-2026-013
 status: published
 ---
