@@ -13,7 +13,7 @@ author: Nneoma Obi-Asualo
 date: '2026-12-23'
 readingTime: 13 min read
 featuredImage: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798008138551-2c5da90c-1000015215.jpg
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798008342314-c156937c-1000015218.jpg
 tags: []
 referenceCode: II-2026-013
 status: published
