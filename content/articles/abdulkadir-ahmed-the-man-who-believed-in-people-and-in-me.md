@@ -10,7 +10,7 @@ author: NNEOMA OBI-ASUALO
 date: '2026-12-30'
 readingTime: 3 min read
 featuredImage: >-
-  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798640539730-b096a01c-1000015692.jpg
+  https://rxiov7wbzmvi55hb.public.blob.vercel-storage.com/uploads/1798640933546-0cd96d1c-1000015694.jpg
 tags:
   - NSML
   - NLNG SHIPPING
